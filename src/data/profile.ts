@@ -182,4 +182,18 @@ export const events: EventItem[] = [
       '/events/buildathon-podium.jpg',
     ],
   },
+  {
+    title: '12th Annual Cyber Security Summit 2026',
+    type: 'Cyber security summit: Grand Threat AI',
+    detail: 'I attended the summit, themed "Grand Threat AI", alongside my team. The sessions explored how AI is changing the cybersecurity landscape, from emerging threats to digital trust, and gave me a broader view of the challenges and opportunities ahead. It was also a great chance to share experiences and connect with others passionate about technology.',
+    date: '19 November 2026',
+    venue: 'Cinnamon Grand Colombo',
+    organizer: 'CICRA and Daily FT',
+    role: 'Participant',
+    photos: [
+      '/events/cybersummit-group.jpg',
+      '/events/cybersummit-selfie.jpg',
+      '/events/cybersummit-table.jpg',
+    ],
+  },
 ];
