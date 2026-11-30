@@ -136,6 +136,23 @@ export const events: EventItem[] = [
     ],
   },
   {
+    title: 'IEEE AGM 25/26 | Awards Ceremony',
+    type: 'Annual General Meeting and Awards Ceremony',
+    detail: 'I hosted the Annual General Meeting and Awards Ceremony of the IEEE Student Branch of Rajarata University of Sri Lanka, an evening that celebrated the achievements, dedication and contributions of the branch community. Hosting helped me grow my public speaking, communication and event coordination skills while creating a meaningful experience for everyone involved.',
+    date: '14 February 2026',
+    venue: 'Dr. Andarawewa Auditorium, Rajarata University of Sri Lanka',
+    organizer: 'IEEE Student Branch, Rajarata University of Sri Lanka',
+    role: 'Event Host',
+    photos: [
+      '/events/agm-podium.jpg',
+      '/events/agm-host.jpg',
+      '/events/agm-group.jpg',
+      '/events/agm-friends.jpg',
+      '/events/agm-duo.jpg',
+      '/events/agm-backdrop.jpg',
+    ],
+  },
+  {
     title: 'Build with AI 2026 Sri Lanka',
     type: 'AI for Developers conference',
     detail: 'I attended Build with AI 2026 Sri Lanka, a full day on AI for developers. Speakers from LSEG, WSO2, Veracity Group, Articom and PickMe shared practical insights and real applications of how AI is reshaping software development. It was also a great chance to connect with developers across the local tech community.',
