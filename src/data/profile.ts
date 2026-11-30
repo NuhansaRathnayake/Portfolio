@@ -144,8 +144,8 @@ export const events: EventItem[] = [
     organizer: 'IEEE Student Branch, Rajarata University of Sri Lanka',
     role: 'Event Host',
     photos: [
-      '/events/agm-host.jpg',
       '/events/agm-podium.jpg',
+      '/events/agm-host.jpg',
       '/events/agm-group.jpg',
       '/events/agm-friends.jpg',
       '/events/agm-duo.jpg',
