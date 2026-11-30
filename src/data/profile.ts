@@ -182,4 +182,18 @@ export const events: EventItem[] = [
       '/events/buildathon-podium.jpg',
     ],
   },
+  {
+    title: "Innorbit'26 Project Carnival",
+    type: 'University project carnival',
+    detail: "I presented DevScore, our final-year project, at the Innorbit'26 project carnival. DevScore checks the claims in a resume against real evidence from public GitHub repositories and produces a score out of 100, built around one idea: resumes claim, code proves. Showing it to our university community, and hearing visitors' feedback at our booth, was a proud moment for the whole team.",
+    date: '21 October 2026',
+    venue: 'Faculty Auditorium, Faculty of Applied Sciences, Rajarata University of Sri Lanka',
+    organizer: 'Department of Computing, Rajarata University of Sri Lanka',
+    role: 'Presenter',
+    photos: [
+      '/events/innorbit-booth.jpg',
+      '/events/innorbit-team.jpg',
+      '/events/innorbit-devscore.jpg',
+    ],
+  },
 ];
