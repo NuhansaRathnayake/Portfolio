@@ -1,27 +1,88 @@
 ---
 import { nav, site } from '../config/site';
 import SocialLinks from './SocialLinks.astro';
+import { ArrowUpRight, ArrowUp, MapPin, Mail, Download } from '@lucide/astro';
 const year = new Date().getFullYear();
+const word = 'Get in Touch'.split(' ');
 ---
 
-<footer class="mt-8 border-t border-line pb-24 lg:pb-0">
-  <div class="wrap grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_auto]">
-    <div>
-      <p class="h3"><span class="text-accent">/</span> {site.name}</p>
-      <p class="muted mt-2 max-w-sm text-[0.95rem]">
-        All sample artifacts use fictional organisations. No real company data, credentials or private documents are published here.
-      </p>
-    </div>
-    <nav aria-label="Footer">
-      <ul class="grid grid-cols-2 gap-x-6 gap-y-2 text-[0.95rem]">
-        {nav.map((item) => (
-          <li><a href={item.href} class="muted hover:text-accent">{item.label}</a></li>
-        ))}
-      </ul>
-    </nav>
-    <SocialLinks />
+<footer class="ft" id="footer">
+  <div class="ft-bg" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+    <span class="ft-grain"></span>
   </div>
-  <div class="border-t border-line">
-    <p class="wrap muted py-4 text-sm">© {year} {site.name}. Built with Astro and Tailwind CSS.</p>
+
+  <div class="wrap ft-inner">
+    <div class="ft-top">
+      <p class="ft-status"><span class="ft-dot" aria-hidden="true"></span>Open to internships and graduate roles in IT project coordination, PMO and GRC</p>
+      <nav aria-label="Footer" class="ft-nav">
+        <ul>
+          {nav.filter((n) => n.key !== 'home').map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <a href="#top" class="ft-top-btn" aria-label="Back to top"><ArrowUp class="h-4 w-4" /><span>Top</span></a>
+    </div>
+
+    <a class="ft-hero" href={`mailto:${site.email}`} aria-label="Get in touch by email">
+      <span class="ft-words" aria-hidden="true">
+        {word.map((w, wi) => (
+          <span class="ft-word">
+            {[...w].map((ch, i) => (
+              <span class="ft-ch" style={`--i:${wi * 4 + i}`}>{ch}</span>
+            ))}
+          </span>
+        ))}
+      </span>
+      <span class="ft-arrow" aria-hidden="true"><ArrowUpRight class="h-full w-full" /></span>
+    </a>
+
+    <div class="ft-grid">
+      <div class="ft-col">
+        <p class="ft-label">Email</p>
+        <a class="ft-link" href={`mailto:${site.email}`}><Mail class="h-4 w-4" />{site.email}</a>
+      </div>
+      <div class="ft-col">
+        <p class="ft-label">Based in</p>
+        <p class="ft-text"><MapPin class="h-4 w-4" />{site.location}</p>
+        <p class="ft-text ft-time"><span id="ft-clock">--:--:--</span> <span class="ft-tz">Colombo</span></p>
+      </div>
+      <div class="ft-col">
+        <p class="ft-label">Studying</p>
+        <p class="ft-text">{site.degree}</p>
+        <p class="ft-text ft-sub">{site.university}</p>
+      </div>
+      <div class="ft-col">
+        <p class="ft-label">Follow &amp; download</p>
+        <SocialLinks />
+        {site.cvUrl && (
+          <a class="ft-link ft-cv" href={site.cvUrl} download="Nuhansa Rathnayake_CV.pdf"><Download class="h-4 w-4" />Download CV</a>
+        )}
+      </div>
+    </div>
+
+    <div class="ft-bar">
+      <p>© {year} {site.name} | All Rights Reserved.</p>
+      <p class="ft-built">Designed and built with Astro &amp; Tailwind CSS</p>
+    </div>
   </div>
 </footer>
+
+<script>
+  const clock = document.getElementById('ft-clock');
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Colombo', hour: 'numeric', minute: '2-digit', second: '2-digit' });
+    const tick = () => { clock.textContent = fmt.format(new Date()); };
+    tick();
+    setInterval(tick, 1000);
+  }
+  const ft = document.getElementById('footer');
+  if (ft && 'IntersectionObserver' in window) {
+    new IntersectionObserver((es, o) => {
+      es.forEach((e) => { if (e.isIntersecting) { ft.classList.add('is-live'); o.disconnect(); } });
+    }, { threshold: 0.15 }).observe(ft);
+  } else ft?.classList.add('is-live');
+</script>
