@@ -28,6 +28,7 @@ export const site = {
   email: 'nuhansarathnayake08@gmail.com',
   github: 'https://github.com/NuhansaRathnayake',
   linkedin: 'https://www.linkedin.com/in/nuhansa-rathnayake',
+  instagram: 'https://www.instagram.com/_nuha_z_?utm_source=qr&dmpr=bDJmdXpodm5xdDRw',
 
   cvUrl: inPublic(cvFile) ? `/${cvFile}` : (null as string | null),
   photo: photoFile ? `/${photoFile}` : (null as string | null),
