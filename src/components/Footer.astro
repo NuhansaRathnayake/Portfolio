@@ -1,61 +1,51 @@
 ---
-import { nav, site } from '../config/site';
+import { site } from '../config/site';
 import SocialLinks from './SocialLinks.astro';
-import { ArrowUpRight, ArrowUp, MapPin, Mail, Download } from '@lucide/astro';
+import { MapPin, Mail, Download, GraduationCap, Target, ArrowUp } from '@lucide/astro';
 const year = new Date().getFullYear();
-const word = 'Get in Touch'.split(' ');
 ---
 
 <footer class="ft" id="footer">
   <div class="ft-bg" aria-hidden="true">
-    <span class="blob b1"></span>
-    <span class="blob b2"></span>
-    <span class="blob b3"></span>
-    <span class="ft-grain"></span>
+    <div class="ft-flames">
+      <span class="fl fl1"></span>
+      <span class="fl fl2"></span>
+      <span class="fl fl3"></span>
+      <span class="fl fl4"></span>
+    </div>
+    <span class="ft-fade"></span>
   </div>
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <filter id="ft-flame" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence id="ft-turb" type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="2" seed="4" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
 
   <div class="wrap ft-inner">
-    <div class="ft-top">
-      <p class="ft-status"><span class="ft-dot" aria-hidden="true"></span>Open to internships and graduate roles in IT project coordination, PMO and GRC</p>
-      <nav aria-label="Footer" class="ft-nav">
-        <ul>
-          {nav.filter((n) => n.key !== 'home').map((item) => (
-            <li><a href={item.href}>{item.label}</a></li>
-          ))}
-        </ul>
-      </nav>
-      <a href="#top" class="ft-top-btn" aria-label="Back to top"><ArrowUp class="h-4 w-4" /><span>Top</span></a>
+    <div class="ft-clock ft-reveal" style="--d:0" role="timer" aria-label="Current time in Sri Lanka">
+      <p class="ft-clock-label"><span class="ft-dot" aria-hidden="true"></span>Local time · Sri Lanka (UTC+5:30)</p>
+      <p class="ft-time" aria-hidden="true">
+        <span id="ft-hm">--:--</span><span class="ft-sec" id="ft-s">:--</span><span class="ft-ap" id="ft-ap"></span>
+      </p>
+      <p class="ft-date" id="ft-date">&nbsp;</p>
     </div>
 
-    <a class="ft-hero" href={`mailto:${site.email}`} aria-label="Get in touch by email">
-      <span class="ft-words" aria-hidden="true">
-        {word.map((w, wi) => (
-          <span class="ft-word">
-            {[...w].map((ch, i) => (
-              <span class="ft-ch" style={`--i:${wi * 4 + i}`}>{ch}</span>
-            ))}
-          </span>
-        ))}
-      </span>
-      <span class="ft-arrow" aria-hidden="true"><ArrowUpRight class="h-full w-full" /></span>
-    </a>
-
     <div class="ft-grid">
-      <div class="ft-col">
-        <p class="ft-label">Email</p>
-        <a class="ft-link" href={`mailto:${site.email}`}><Mail class="h-4 w-4" />{site.email}</a>
+      <div class="ft-col ft-reveal" style="--d:1">
+        <p class="ft-label">Currently</p>
+        <p class="ft-text"><Target class="h-4 w-4" />Open to internships and graduate roles in IT project coordination, PMO and GRC</p>
       </div>
-      <div class="ft-col">
-        <p class="ft-label">Based in</p>
-        <p class="ft-text"><MapPin class="h-4 w-4" />{site.location}</p>
-        <p class="ft-text ft-time"><span id="ft-clock">--:--:--</span> <span class="ft-tz">Colombo</span></p>
-      </div>
-      <div class="ft-col">
+      <div class="ft-col ft-reveal" style="--d:2">
         <p class="ft-label">Studying</p>
-        <p class="ft-text">{site.degree}</p>
-        <p class="ft-text ft-sub">{site.university}</p>
+        <p class="ft-text"><GraduationCap class="h-4 w-4" /><span>{site.degree}<br /><span class="ft-sub">{site.university}</span></span></p>
       </div>
-      <div class="ft-col">
+      <div class="ft-col ft-reveal" style="--d:3">
+        <p class="ft-label">Reach me</p>
+        <a class="ft-link" href={`mailto:${site.email}`}><Mail class="h-4 w-4" />{site.email}</a>
+        <p class="ft-text"><MapPin class="h-4 w-4" />{site.location}</p>
+      </div>
+      <div class="ft-col ft-reveal" style="--d:4">
         <p class="ft-label">Follow &amp; download</p>
         <SocialLinks />
         {site.cvUrl && (
@@ -64,18 +54,29 @@ const word = 'Get in Touch'.split(' ');
       </div>
     </div>
 
-    <div class="ft-bar">
+    <div class="ft-bar ft-reveal" style="--d:5">
       <p>© {year} {site.name} | All Rights Reserved.</p>
-      <p class="ft-built">Designed and built with Astro &amp; Tailwind CSS</p>
+      <a href="#top" class="ft-top-btn" aria-label="Back to top"><ArrowUp class="h-4 w-4" /><span>Back to top</span></a>
     </div>
   </div>
 </footer>
 
 <script>
-  const clock = document.getElementById('ft-clock');
-  if (clock) {
-    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Colombo', hour: 'numeric', minute: '2-digit', second: '2-digit' });
-    const tick = () => { clock.textContent = fmt.format(new Date()); };
+  const hm = document.getElementById('ft-hm');
+  const sec = document.getElementById('ft-s');
+  const ap = document.getElementById('ft-ap');
+  const dt = document.getElementById('ft-date');
+  if (hm && sec && ap && dt) {
+    const tf = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Colombo', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
+    const df = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Colombo', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const tick = () => {
+      const now = new Date();
+      const p = Object.fromEntries(tf.formatToParts(now).map((x) => [x.type, x.value]));
+      hm.textContent = `${p.hour}:${p.minute}`;
+      sec.textContent = `:${p.second}`;
+      ap.textContent = p.dayPeriod;
+      dt.textContent = df.format(now);
+    };
     tick();
     setInterval(tick, 1000);
   }
@@ -83,6 +84,19 @@ const word = 'Get in Touch'.split(' ');
   if (ft && 'IntersectionObserver' in window) {
     new IntersectionObserver((es, o) => {
       es.forEach((e) => { if (e.isIntersecting) { ft.classList.add('is-live'); o.disconnect(); } });
-    }, { threshold: 0.15 }).observe(ft);
+    }, { threshold: 0.1 }).observe(ft);
   } else ft?.classList.add('is-live');
+
+  // Slowly drift the flame turbulence so the edges flicker like fire.
+  const turb = document.getElementById('ft-turb');
+  if (turb && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let t = 0;
+    let on = false;
+    if ('IntersectionObserver' in window && ft) new IntersectionObserver((es) => { on = es[0].isIntersecting; }).observe(ft);
+    const loop = () => {
+      if (on) { t += 0.004; turb.setAttribute('baseFrequency', `${0.006 + Math.sin(t) * 0.002} ${0.012 + Math.cos(t * 0.8) * 0.004}`); }
+      requestAnimationFrame(loop);
+    };
+    loop();
+  }
 </script>
