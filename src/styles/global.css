@@ -1151,3 +1151,11 @@ main { flex: 1; }
 @layer components {
   .ft-bar { border-top: 0; padding-top: 1.6rem; }
 }
+
+@layer components {
+  .ft { margin-top: 0; border-top: 0; background: transparent; }
+  .ft-bg { -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.35) 16%, #000 42%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.35) 16%, #000 42%); }
+  .ft-fade { background: none; }
+  .ft-inner { padding-top: 7rem; }
+  @media (max-width: 640px) { .ft-inner { padding-top: 5rem; } }
+}
