@@ -1,8 +1,7 @@
 ---
 import { nav, site } from '../config/site';
 import SocialLinks from './SocialLinks.astro';
-import { ArrowUp, ArrowUpRight, Download, GraduationCap, MapPin, Mail, Target } from '@lucide/astro';
-const words = ['Project Management', 'Governance', 'Risk & Compliance', 'Agile & Scrum', 'ISO/IEC 27001', 'NIST CSF', 'Stakeholder Management', 'Documentation'];
+import { ArrowUp, ArrowUpRight, Download, Mail } from '@lucide/astro';
 const year = new Date().getFullYear();
 ---
 
@@ -18,11 +17,11 @@ const year = new Date().getFullYear();
       <div class="ft-id">
         <a class="ft-name" href="/#top" aria-label={`${site.name}, back to top`}>{site.name}</a>
         <p class="ft-role">{site.roles[0]} <span>·</span> {site.roles[1]}</p>
-        <p class="ft-status"><span class="ft-dot" aria-hidden="true"></span>Open to internships and graduate roles in IT project coordination, PMO and GRC</p>
         <div class="ft-cta">
           <a class="ft-btn ft-btn-main" href={`mailto:${site.email}`}><Mail class="h-4 w-4" />{site.email}<ArrowUpRight class="h-4 w-4" /></a>
           {site.cvUrl && <a class="ft-btn" href={site.cvUrl} download="Nuhansa Rathnayake_CV.pdf"><Download class="h-4 w-4" />Download CV</a>}
         </div>
+        <p class="ft-timedate" role="timer" aria-label="Current time and date in Sri Lanka"><span class="ft-dot" aria-hidden="true"></span><span id="ft-time">--:--:--</span><i aria-hidden="true">|</i><span id="ft-date">&nbsp;</span></p>
       </div>
       <nav aria-label="Footer" class="ft-nav">
         <p class="ft-kicker">Navigate</p>
@@ -34,51 +33,21 @@ const year = new Date().getFullYear();
       </nav>
     </div>
 
-    <div class="ft-clock ft-reveal" style="--d:1" role="timer" aria-label="Current time in Sri Lanka">
-      <p class="ft-time" aria-hidden="true">
-        <span id="ft-hm">--:--</span><span class="ft-sec" id="ft-s">:--</span><span class="ft-ap" id="ft-ap"></span>
-      </p>
-    </div>
-
-    <div class="ft-marquee ft-reveal" style="--d:2" aria-hidden="true">
-      <div class="ft-track">
-        {[0, 1].map(() => (
-          <ul>{words.map((w) => (<li>{w}<i>✦</i></li>))}</ul>
-        ))}
-      </div>
-    </div>
-
-    <div class="ft-info ft-reveal" style="--d:3">
-      <p class="ft-text"><GraduationCap class="h-4 w-4" /><span>{site.degree}<br /><span class="ft-sub">{site.university}</span></span></p>
-      <p class="ft-text"><MapPin class="h-4 w-4" /><span>Based in {site.location}<br /><span class="ft-sub">Time zone: UTC+5:30</span></span></p>
-      <p class="ft-text"><Target class="h-4 w-4" /><span>Focus<br /><span class="ft-sub">IT project management with a GRC lens</span></span></p>
-    </div>
-
     <div class="ft-bar ft-reveal" style="--d:4">
       <p class="ft-copy">© {year} {site.name} | All Rights Reserved.</p>
       <div class="ft-social"><SocialLinks /></div>
-      <p class="ft-when"><span class="ft-dot" aria-hidden="true"></span><span id="ft-date">&nbsp;</span><span class="ft-zone">Sri Lanka · UTC+5:30</span></p>
       <a href="#top" class="ft-top-btn" aria-label="Back to top"><ArrowUp class="h-4 w-4" /></a>
     </div>
   </div>
 </footer>
 
 <script>
-  const hm = document.getElementById('ft-hm');
-  const sec = document.getElementById('ft-s');
-  const ap = document.getElementById('ft-ap');
+  const tm = document.getElementById('ft-time');
   const dt = document.getElementById('ft-date');
-  if (hm && sec && ap && dt) {
+  if (tm && dt) {
     const tf = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Colombo', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
     const df = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Colombo', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    const tick = () => {
-      const now = new Date();
-      const p = Object.fromEntries(tf.formatToParts(now).map((x) => [x.type, x.value]));
-      hm.textContent = `${p.hour}:${p.minute}`;
-      sec.textContent = `:${p.second}`;
-      ap.textContent = p.dayPeriod;
-      dt.textContent = df.format(now);
-    };
+    const tick = () => { const now = new Date(); tm.textContent = tf.format(now); dt.textContent = df.format(now); };
     tick();
     setInterval(tick, 1000);
   }

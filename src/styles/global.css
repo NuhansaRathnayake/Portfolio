@@ -1137,3 +1137,17 @@ main { flex: 1; }
   @media (prefers-reduced-motion: reduce) { .ft-track { animation: none; } }
 }
 @layer components { @media (max-width: 640px) { .ft-top-btn { position: static; align-self: flex-end; } } }
+
+@layer components {
+  .ft-timedate { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; margin-top: .8rem; font-size: clamp(1.15rem, 2.2vw, 1.6rem); font-weight: 500; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; }
+  .ft-timedate i { font-style: normal; opacity: .45; }
+  .ft-timedate #ft-date { color: rgba(255,255,255,.8); }
+  .ft-timedate .ft-dot { flex: none; }
+  .ft-head { padding-bottom: 2rem; }
+  .ft-inner { padding-bottom: 5rem; }
+  .ft-bar { margin-top: 2rem; }
+}
+
+@layer components {
+  .ft-bar { border-top: 0; padding-top: 1.6rem; }
+}
