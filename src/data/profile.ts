@@ -121,6 +121,24 @@ export interface EventItem {
 }
 export const events: EventItem[] = [
   {
+    title: "FASEXPLORE'25 | AIVOX AI Stall",
+    type: 'Faculty exhibition, AI stall',
+    detail: "I was a Volunteer Stall Coordinator for AIVOX, the AI stall at FASEXPLORE'25, the faculty exhibition. From the first planning steps to the final execution, I helped turn an idea into an engaging exhibition experience, and it strengthened my organisational, communication and coordination skills while working with a team passionate about AI and technology.",
+    date: '27, 28 and 29 June 2025',
+    venue: 'Faculty premises, Rajarata University of Sri Lanka',
+    organizer: 'Faculty of Applied Sciences, Rajarata University of Sri Lanka',
+    role: 'Volunteer Stall Coordinator',
+    photos: [
+      '/events/aivox-stall.jpg',
+      '/events/aivox-team.jpg',
+      '/events/aivox-crew.jpg',
+      '/events/aivox-selfie.jpg',
+      '/events/aivox-girls.jpg',
+      '/events/aivox-everyone.jpg',
+      '/events/aivox-video.mp4',
+    ],
+  },
+  {
     title: 'RUSLXtreme 2.0 | IEEEXtreme 19.0',
     type: '24-hour coding competition',
     detail: 'I served as one of three moderators for RUSLXtreme 2.0, the local chapter of IEEEXtreme 19.0, welcoming the audience and guiding the flow of the event on stage. I also worked behind the scenes as part of the organizing committee. It taught me a lot about confidence, teamwork and presence.',

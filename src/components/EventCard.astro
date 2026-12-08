@@ -1,5 +1,5 @@
 ---
-import { Calendar, MapPin, Building2, User, Camera } from '@lucide/astro';
+import { Calendar, MapPin, Building2, User, Camera, Play } from '@lucide/astro';
 import type { EventItem } from '../data/profile';
 
 interface Props { event: EventItem; index: number; total: number }
@@ -34,7 +34,14 @@ const slots = [0, 1, 2];
   <div class="evt-gallery" data-n={photos.length || 3} data-photos={JSON.stringify(all)} data-title={ev.title}>
     {slots.map((s) => photos[s] ? (
       <button type="button" class="evt-photo" data-open={s} aria-label={extra > 0 && s === 2 ? `View all ${all.length} photos of ${ev.title}` : `Open photo ${s + 1} of ${ev.title}`}>
-        <img src={photos[s]} alt="" loading="lazy" />
+        {/\.(mp4|webm|mov)$/i.test(photos[s]) ? (
+          <>
+            <video src={`${photos[s]}#t=0.5`} muted playsinline preload="metadata" aria-hidden="true"></video>
+            <span class="evt-play" aria-hidden="true"><Play class="h-5 w-5" /></span>
+          </>
+        ) : (
+          <img src={photos[s]} alt="" loading="lazy" />
+        )}
         {extra > 0 && s === 2 && <span class="evt-more">+{extra}</span>}
       </button>
     ) : (
