@@ -1,27 +1,119 @@
 ---
 import { nav, site } from '../config/site';
 import SocialLinks from './SocialLinks.astro';
+import { ArrowUp, ArrowUpRight, Download, Mail } from '@lucide/astro';
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-8 border-t border-line pb-24 lg:pb-0">
-  <div class="wrap grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_auto]">
-    <div>
-      <p class="h3"><span class="text-accent">/</span> {site.name}</p>
-      <p class="muted mt-2 max-w-sm text-[0.95rem]">
-        All sample artifacts use fictional organisations. No real company data, credentials or private documents are published here.
-      </p>
-    </div>
-    <nav aria-label="Footer">
-      <ul class="grid grid-cols-2 gap-x-6 gap-y-2 text-[0.95rem]">
-        {nav.map((item) => (
-          <li><a href={item.href} class="muted hover:text-accent">{item.label}</a></li>
-        ))}
-      </ul>
-    </nav>
-    <SocialLinks />
+<footer class="ft" id="footer">
+  <div class="ft-bg" aria-hidden="true">
+    <canvas id="ft-canvas"></canvas>
+    <span class="ft-fallback"></span>
+    <span class="ft-fade"></span>
   </div>
-  <div class="border-t border-line">
-    <p class="wrap muted py-4 text-sm">© {year} {site.name}. Built with Astro and Tailwind CSS.</p>
+
+  <div class="wrap ft-inner">
+    <div class="ft-head ft-reveal" style="--d:0">
+      <div class="ft-id">
+        <a class="ft-name" href="/#top" aria-label={`${site.name}, back to top`}>{site.name}</a>
+        <p class="ft-role">{site.roles[0]} <span>·</span> {site.roles[1]}</p>
+        <div class="ft-cta">
+          <a class="ft-btn ft-btn-main" href={`mailto:${site.email}`}><Mail class="h-4 w-4" />{site.email}<ArrowUpRight class="h-4 w-4" /></a>
+          {site.cvUrl && <a class="ft-btn" href={site.cvUrl} download="Nuhansa Rathnayake_CV.pdf"><Download class="h-4 w-4" />Download CV</a>}
+        </div>
+        <p class="ft-timedate" role="timer" aria-label="Current time and date in Sri Lanka"><span class="ft-dot" aria-hidden="true"></span><span id="ft-time">--:--:--</span><i aria-hidden="true">|</i><span id="ft-date">&nbsp;</span></p>
+      </div>
+      <nav aria-label="Footer" class="ft-nav">
+        <p class="ft-kicker">Navigate</p>
+        <ul>
+          {nav.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="ft-bar ft-reveal" style="--d:4">
+      <p class="ft-copy">© {year} {site.name} | All Rights Reserved.</p>
+      <div class="ft-social"><SocialLinks /></div>
+      <a href="#top" class="ft-top-btn" aria-label="Back to top"><ArrowUp class="h-4 w-4" /></a>
+    </div>
   </div>
 </footer>
+
+<script>
+  const tm = document.getElementById('ft-time');
+  const dt = document.getElementById('ft-date');
+  if (tm && dt) {
+    const tf = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Colombo', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
+    const df = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Colombo', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const tick = () => { const now = new Date(); tm.textContent = tf.format(now); dt.textContent = df.format(now); };
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  const ft = document.getElementById('footer');
+  let visible = false;
+  if (ft && 'IntersectionObserver' in window) {
+    new IntersectionObserver((es) => {
+      visible = es[0].isIntersecting;
+      if (visible) ft.classList.add('is-live');
+    }, { threshold: 0.05 }).observe(ft);
+  } else { visible = true; ft?.classList.add('is-live'); }
+
+  // Silky flowing background: domain-warped noise in a fragment shader.
+  const cv = document.getElementById('ft-canvas') as HTMLCanvasElement | null;
+  const gl = cv?.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+  if (cv && gl && ft) {
+    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const fs = `precision mediump float;
+uniform vec2 R;uniform float T;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.02+vec2(3.1,1.7);a*=.5;}return v;}
+void main(){
+ vec2 uv=gl_FragCoord.xy/R;vec2 p=vec2(uv.x*R.x/R.y,uv.y)*1.5;float t=T*.1;
+ vec2 q=vec2(fbm(p+t),fbm(p+vec2(5.2,1.3)-t));
+ vec2 r=vec2(fbm(p+3.*q+vec2(1.7,9.2)+t*1.4),fbm(p+3.*q+vec2(8.3,2.8)-t*1.1));
+ float f=fbm(p+3.*r);
+ float m=smoothstep(.30,.68,f);
+ m*=mix(.7,1.,smoothstep(1.,.0,uv.y));
+ vec3 base=vec3(.012,.02,.02),mid=vec3(.04,.5,.46),hi=vec3(.12,.72,.66);
+ vec3 c=mix(base,mid,m);c=mix(c,hi,smoothstep(.72,1.,m)*.7);
+ gl_FragColor=vec4(c,1.);}`;
+    const mk = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const pr = gl.createProgram()!;
+    gl.attachShader(pr, mk(gl.VERTEX_SHADER, vs));
+    gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(pr);
+    if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+      gl.useProgram(pr);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(pr, 'p');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const uR = gl.getUniformLocation(pr, 'R');
+      const uT = gl.getUniformLocation(pr, 'T');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const size = () => {
+        const s = 0.5;
+        cv.width = Math.max(2, Math.round(ft.clientWidth * s));
+        cv.height = Math.max(2, Math.round(ft.clientHeight * s));
+        gl.viewport(0, 0, cv.width, cv.height);
+        gl.uniform2f(uR, cv.width, cv.height);
+      };
+      size();
+      addEventListener('resize', size);
+      const t0 = performance.now();
+      const draw = (now: number) => {
+        if (visible || reduce) { gl.uniform1f(uT, reduce ? 20 : (now - t0) / 1000 + 20); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+        if (!reduce) requestAnimationFrame(draw);
+      };
+      requestAnimationFrame(draw);
+      ft.classList.add('has-gl');
+    }
+  }
+</script>
