@@ -1,7 +1,8 @@
 ---
 import { nav, site } from '../config/site';
 import SocialLinks from './SocialLinks.astro';
-import { ArrowUp } from '@lucide/astro';
+import { ArrowUp, ArrowUpRight, Download, GraduationCap, MapPin, Mail, Target } from '@lucide/astro';
+const words = ['Project Management', 'Governance', 'Risk & Compliance', 'Agile & Scrum', 'ISO/IEC 27001', 'NIST CSF', 'Stakeholder Management', 'Documentation'];
 const year = new Date().getFullYear();
 ---
 
@@ -14,8 +15,17 @@ const year = new Date().getFullYear();
 
   <div class="wrap ft-inner">
     <div class="ft-head ft-reveal" style="--d:0">
-      <a class="ft-name" href="/#top" aria-label={`${site.name}, back to top`}>{site.name}</a>
+      <div class="ft-id">
+        <a class="ft-name" href="/#top" aria-label={`${site.name}, back to top`}>{site.name}</a>
+        <p class="ft-role">{site.roles[0]} <span>·</span> {site.roles[1]}</p>
+        <p class="ft-status"><span class="ft-dot" aria-hidden="true"></span>Open to internships and graduate roles in IT project coordination, PMO and GRC</p>
+        <div class="ft-cta">
+          <a class="ft-btn ft-btn-main" href={`mailto:${site.email}`}><Mail class="h-4 w-4" />{site.email}<ArrowUpRight class="h-4 w-4" /></a>
+          {site.cvUrl && <a class="ft-btn" href={site.cvUrl} download="Nuhansa Rathnayake_CV.pdf"><Download class="h-4 w-4" />Download CV</a>}
+        </div>
+      </div>
       <nav aria-label="Footer" class="ft-nav">
+        <p class="ft-kicker">Navigate</p>
         <ul>
           {nav.map((item) => (
             <li><a href={item.href}>{item.label}</a></li>
@@ -30,7 +40,21 @@ const year = new Date().getFullYear();
       </p>
     </div>
 
-    <div class="ft-bar ft-reveal" style="--d:2">
+    <div class="ft-marquee ft-reveal" style="--d:2" aria-hidden="true">
+      <div class="ft-track">
+        {[0, 1].map(() => (
+          <ul>{words.map((w) => (<li>{w}<i>✦</i></li>))}</ul>
+        ))}
+      </div>
+    </div>
+
+    <div class="ft-info ft-reveal" style="--d:3">
+      <p class="ft-text"><GraduationCap class="h-4 w-4" /><span>{site.degree}<br /><span class="ft-sub">{site.university}</span></span></p>
+      <p class="ft-text"><MapPin class="h-4 w-4" /><span>Based in {site.location}<br /><span class="ft-sub">Time zone: UTC+5:30</span></span></p>
+      <p class="ft-text"><Target class="h-4 w-4" /><span>Focus<br /><span class="ft-sub">IT project management with a GRC lens</span></span></p>
+    </div>
+
+    <div class="ft-bar ft-reveal" style="--d:4">
       <p class="ft-copy">© {year} {site.name} | All Rights Reserved.</p>
       <div class="ft-social"><SocialLinks /></div>
       <p class="ft-when"><span class="ft-dot" aria-hidden="true"></span><span id="ft-date">&nbsp;</span><span class="ft-zone">Sri Lanka · UTC+5:30</span></p>
