@@ -228,4 +228,20 @@ export const events: EventItem[] = [
       '/events/cybersummit-table.jpg',
     ],
   },
+  {
+    title: 'ICATC 2026 | Research Presentation',
+    type: 'International conference, IEEE-indexed',
+    detail: 'I presented our research paper, "DevScore: AI-Driven Job Readiness Scoring Using Semantic GitHub Analysis and Resume Verification for SE Job Roles", at the 11th International Conference on Advances in Technology and Computing (ICATC 2026) as the presenting author, representing my co-authors. It was a proud step in my research journey and showed me what collaboration and continuous learning can achieve.',
+    date: '3 December 2026',
+    venue: 'University of Kelaniya',
+    organizer: 'Faculty of Computing and Technology, University of Kelaniya',
+    role: 'Presenting Author',
+    photos: [
+      '/events/icatc-stand.jpg',
+      '/events/icatc-badge.jpg',
+      '/events/icatc-hall.jpg',
+      '/events/icatc-team.jpg',
+      '/events/icatc-kit.jpg',
+    ],
+  },
 ];
