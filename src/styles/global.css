@@ -1151,3 +1151,16 @@ main { flex: 1; }
 @layer components {
   .ft-bar { border-top: 0; padding-top: 1.6rem; }
 }
+
+@layer components {
+  .ft { margin-top: 0; border-top: 0; background: transparent; }
+  .ft-bg { -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.35) 16%, #000 42%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.35) 16%, #000 42%); }
+  .ft-fade { background: none; }
+  .ft-inner { padding-top: 7rem; }
+  @media (max-width: 640px) { .ft-inner { padding-top: 5rem; } }
+}
+
+@layer components {
+  .ft .icon-btn { transition: background .25s, color .25s, border-color .25s, transform .25s, box-shadow .25s; }
+  .ft .icon-btn:hover, .ft .icon-btn:focus-visible { background: #fff; color: #030505; border-color: #fff; transform: translateY(-3px); box-shadow: 0 0 0 4px rgba(255,255,255,.18), 0 8px 28px rgba(255,255,255,.35); }
+}
