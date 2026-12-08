@@ -12,61 +12,9 @@ const topics = ['Job opportunity', 'Project inquiry', 'Collaboration', 'Just say
   <div class="ct-side" data-reveal>
     <div class="ct-stage" id="ct-stage" data-state="idle">
       <div class="ct-glow" aria-hidden="true"></div>
-      <span class="ct-bubble" aria-hidden="true"><span id="ct-bubble-text">Say hello!</span><i></i><i></i><i></i></span>
-
-      <svg class="ct-mascot" id="ct-mascot" viewBox="0 0 240 230" role="img" aria-label="A friendly cat in a teal scarf holding a hello letter, blinking and watching the pointer">
-        <defs>
-          <linearGradient id="mm-fur" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#46525f" /><stop offset="1" stop-color="#2a323c" />
-          </linearGradient>
-          <linearGradient id="mm-scarf" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#2dd4bf" /><stop offset="1" stop-color="#0d9488" />
-          </linearGradient>
-        </defs>
-        <ellipse class="mm-shadow" cx="120" cy="216" rx="70" ry="9" fill="#000" opacity=".4" />
-        <g class="mm-float">
-          <!-- tail -->
-          <g class="mm-tail"><path d="M168 196 C206 200 222 176 212 148 C208 138 214 132 220 136" fill="none" stroke="#11171d" stroke-width="15" stroke-linecap="round" /><path d="M168 196 C206 200 222 176 212 148 C208 138 214 132 220 136" fill="none" stroke="#2a323c" stroke-width="10" stroke-linecap="round" /><circle cx="220" cy="136" r="5" fill="#2dd4bf" /></g>
-          <!-- body -->
-          <path d="M64 206 C54 168 70 136 120 134 C170 136 186 168 176 206 Z" fill="url(#mm-fur)" stroke="#11171d" stroke-width="3" stroke-linejoin="round" />
-          <ellipse cx="92" cy="207" rx="20" ry="8" fill="#2a323c" stroke="#11171d" stroke-width="3" /><ellipse cx="148" cy="207" rx="20" ry="8" fill="#2a323c" stroke="#11171d" stroke-width="3" />
-          <!-- ears -->
-          <path d="M66 74 L62 22 L104 52 Z" fill="#3a4551" stroke="#11171d" stroke-width="3" stroke-linejoin="round" /><path d="M72 62 L70 38 L90 52 Z" fill="#2dd4bf" opacity=".85" />
-          <path d="M174 74 L178 22 L136 52 Z" fill="#3a4551" stroke="#11171d" stroke-width="3" stroke-linejoin="round" /><path d="M168 62 L170 38 L150 52 Z" fill="#2dd4bf" opacity=".85" />
-          <!-- head -->
-          <ellipse cx="120" cy="96" rx="60" ry="50" fill="url(#mm-fur)" stroke="#11171d" stroke-width="3" />
-          <!-- face -->
-          <g class="mm-face">
-            <g class="mm-eye"><ellipse cx="96" cy="94" rx="13" ry="15" fill="#fff" /><circle class="mm-pupil" cx="96" cy="95" r="7" fill="#04201c" /><circle class="mm-glint" cx="99" cy="90" r="2.4" fill="#fff" /></g>
-            <g class="mm-eye"><ellipse cx="144" cy="94" rx="13" ry="15" fill="#fff" /><circle class="mm-pupil" cx="144" cy="95" r="7" fill="#04201c" /><circle class="mm-glint" cx="147" cy="90" r="2.4" fill="#fff" /></g>
-            <path d="M114 110 L126 110 L120 117 Z" fill="#fb7185" />
-            <circle cx="76" cy="112" r="6" fill="#fb7185" opacity=".35" /><circle cx="164" cy="112" r="6" fill="#fb7185" opacity=".35" />
-            <path class="mm-smile" d="M120 117 Q120 126 110 125 M120 117 Q120 126 130 125" fill="none" stroke="#04201c" stroke-width="3" stroke-linecap="round" />
-            <path class="mm-grin" d="M108 119 Q120 140 132 119 Z" fill="#04201c" stroke="#04201c" stroke-width="3" stroke-linejoin="round" />
-            <g stroke="#cfe8e4" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"><path d="M70 104 L46 98 M70 112 L46 114" /><path d="M170 104 L194 98 M170 112 L194 114" /></g>
-          </g>
-          <!-- scarf -->
-          <path d="M72 138 Q120 160 168 138 L170 154 Q120 176 70 154 Z" fill="url(#mm-scarf)" stroke="#0f766e" stroke-width="3" stroke-linejoin="round" />
-          <path d="M144 156 L152 186 L136 182 L130 160 Z" fill="#0d9488" stroke="#0f766e" stroke-width="3" stroke-linejoin="round" />
-          <!-- letter -->
-          <g class="mm-letter">
-            <g transform="rotate(-6 120 176)">
-              <rect x="84" y="156" width="72" height="50" rx="6" fill="#f2fffd" stroke="#99f6e4" stroke-width="2" />
-              <path d="M86 159 L120 184 L154 159" fill="none" stroke="#5eead4" stroke-width="2.5" stroke-linejoin="round" />
-              <text x="120" y="198" text-anchor="middle" font-size="14" font-style="italic" font-weight="700" fill="#0f766e" font-family="Geist, system-ui, sans-serif">Hello!</text>
-            </g>
-          </g>
-          <!-- paws -->
-          <ellipse cx="82" cy="184" rx="13" ry="11" fill="#3a4551" stroke="#11171d" stroke-width="3" /><ellipse cx="158" cy="184" rx="13" ry="11" fill="#3a4551" stroke="#11171d" stroke-width="3" />
-        </g>
-        <g class="mm-spark" aria-hidden="true">
-          <path d="M30 60 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 Z" fill="#99f6e4" />
-          <path d="M210 70 l2.5 6 l6 2.5 l-6 2.5 l-2.5 6 l-2.5 -6 l-6 -2.5 l6 -2.5 Z" fill="#5eead4" />
-          <circle cx="22" cy="130" r="3.5" fill="#2dd4bf" /><circle cx="226" cy="108" r="3.5" fill="#99f6e4" />
-        </g>
-      </svg>
-
-      <p class="ct-stage-cap">Hi, I'm <strong>Nuhansa</strong>. Drop me a line and I will write back.</p>
+      <video class="ct-cat" id="ct-cat" autoplay muted loop playsinline preload="auto" poster="/contact-cat-poster.webp" aria-label="Animated illustration of a hooded cat holding a letter that says Hello" width="480" height="504">
+        <source src="/contact-cat.webm" type="video/webm" />
+      </video>
     </div>
 
     <ul class="ct-tiles">
@@ -145,36 +93,16 @@ const topics = ['Job opportunity', 'Project inquiry', 'Collaboration', 'Just say
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const status = document.getElementById('form-status');
   const stage = document.getElementById('ct-stage');
-  const svg = document.getElementById('ct-mascot') as SVGSVGElement | null;
-  const bubble = document.getElementById('ct-bubble-text');
-
-  // --- mascot: eyes follow the pointer, react to typing and to a sent message ---
-  const setBubble = (t: string) => { if (bubble) bubble.textContent = t; };
   const mood = (m: string, ms = 0) => {
     if (!stage) return;
     stage.dataset.state = m;
-    if (ms) setTimeout(() => { if (stage.dataset.state === m) { stage.dataset.state = 'idle'; setBubble('Say hello!'); } }, ms);
+    if (ms) setTimeout(() => { if (stage.dataset.state === m) stage.dataset.state = 'idle'; }, ms);
   };
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (svg && !reduce) {
-    addEventListener('pointermove', (e) => {
-      if (stage?.dataset.state === 'typing') return;
-      const r = svg.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) return;
-      const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (innerWidth / 2)));
-      const dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height * 0.6)) / (innerHeight / 2)));
-      svg.style.setProperty('--px', String((dx * 5).toFixed(2)));
-      svg.style.setProperty('--py', String((dy * 4).toFixed(2)));
-    }, { passive: true });
-  }
   form?.addEventListener('focusin', (e) => {
     const t = e.target as HTMLElement;
-    if (!(t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement) || t.type === 'radio' || t.type === 'checkbox') return;
-    svg?.style.setProperty('--px', '5'); svg?.style.setProperty('--py', '2');
-    mood('typing');
-    setBubble(t.id === 'name' ? 'Nice to meet you!' : t.id === 'email' ? 'So I can reply!' : 'I am all ears…');
+    if (t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement) { if (t.type !== 'radio' && t.type !== 'checkbox') mood('typing'); }
   });
-  form?.addEventListener('focusout', () => { if (stage?.dataset.state === 'typing') { mood('idle'); setBubble('Say hello!'); } });
+  form?.addEventListener('focusout', () => { if (stage?.dataset.state === 'typing') mood('idle'); });
 
   // --- copy email ---
   const copyBtn = document.getElementById('ct-copy');
@@ -216,7 +144,7 @@ const topics = ['Job opportunity', 'Project inquiry', 'Collaboration', 'Just say
       const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
       window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${body}`;
       status.textContent = 'Opening your email app to send the message.';
-      mood('sent', 6000); setBubble('On its way!');
+      mood('sent', 6000);
       return;
     }
 
@@ -236,7 +164,7 @@ const topics = ['Job opportunity', 'Project inquiry', 'Collaboration', 'Just say
       if (count) count.textContent = '0';
       status.textContent = 'Message sent. I will reply within two working days.';
       status.classList.add('is-ok');
-      mood('sent', 7000); setBubble('Delivered, thank you!');
+      mood('sent', 7000);
     } catch {
       status.textContent = `The message did not send. Try again, or email ${form.dataset.email} directly.`;
       status.classList.add('is-warn');
