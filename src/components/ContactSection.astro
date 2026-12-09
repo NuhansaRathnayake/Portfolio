@@ -1,5 +1,5 @@
 ---
-import { Send, CircleCheck, Plane } from '@lucide/astro';
+import { Send, CircleCheck } from '@lucide/astro';
 import { site } from '../config/site';
 
 const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
@@ -65,15 +65,14 @@ const topics = ['Job opportunity', 'Project inquiry', 'Collaboration', 'Just say
         <p id="form-status" role="status" aria-live="polite" class="pc-status"></p>
       </div>
 
-      <div class="pc-sentmark" aria-hidden="true"><span>SENT</span></div>
     </form>
   </div>
 
   <div class="pc-thanks" role="status">
     <CircleCheck class="h-12 w-12" aria-hidden="true" />
-    <h3>Delivered</h3>
-    <p>Your note is on its way. I will reply within two working days.</p>
-    <button type="button" class="btn btn-ghost" id="pc-again"><Plane class="h-4 w-4" aria-hidden="true" />Write another</button>
+    <h3>Message sent</h3>
+    <p>Thank you for reaching out. I will reply within two working days.</p>
+    <button type="button" class="btn btn-ghost" id="pc-again">Send another message</button>
   </div>
 </div>
 
@@ -95,7 +94,7 @@ const topics = ['Job opportunity', 'Project inquiry', 'Collaboration', 'Just say
 
   area?.addEventListener('input', () => { if (count) count.textContent = String(area.value.length); });
   form?.querySelectorAll('.pc-in, .pc-msg').forEach((el) => el.addEventListener('input', () => el.classList.remove('is-bad')));
-  document.getElementById('pc-again')?.addEventListener('click', () => { wrap?.classList.remove('is-done', 'is-sent', 'is-fly'); });
+  document.getElementById('pc-again')?.addEventListener('click', () => { wrap?.classList.remove('is-done', 'is-sent'); });
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -145,8 +144,7 @@ const topics = ['Job opportunity', 'Project inquiry', 'Collaboration', 'Just say
       status.textContent = '';
       wrap?.classList.add('is-sent');
       const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      setTimeout(() => wrap?.classList.add('is-fly'), quick ? 0 : 900);
-      setTimeout(() => { wrap?.classList.add('is-done'); form.reset(); if (count) count.textContent = '0'; }, quick ? 0 : 1900);
+      setTimeout(() => { wrap?.classList.add('is-done'); form.reset(); if (count) count.textContent = '0'; }, quick ? 0 : 450);
     } catch {
       status.textContent = `The message did not send. Try again, or email ${form.dataset.email} directly.`;
       status.classList.add('is-warn');
