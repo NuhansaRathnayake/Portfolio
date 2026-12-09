@@ -1,37 +1,32 @@
 ---
-import { ArrowUpRight, Copy, Check, Send, Download } from '@lucide/astro';
+import { Send } from '@lucide/astro';
 import { site } from '../config/site';
-import SocialLinks from './SocialLinks.astro';
 
 const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const steps = [
+  { t: 'Send a note', d: 'Pick a topic and tell me a little about the role, project or idea.' },
+  { t: 'I reply', d: 'You hear back from me within two working days.' },
+  { t: 'We take it from there', d: 'A quick conversation to see how we can work together.' },
+];
 const topics = ['Job opportunity', 'Project inquiry', 'Collaboration', 'Just saying hi'];
 ---
 
 <div class="cx">
-  <!-- Direct line -->
+  <!-- How it works -->
   <div class="cx-side" data-reveal>
-    <div>
-      <p class="cx-kicker">Write to me directly</p>
-      <a class="cx-mail" href={`mailto:${site.email}`}>{site.email}<ArrowUpRight class="h-6 w-6" aria-hidden="true" /></a>
-      <div>
-        <button type="button" class="cx-copy" id="cx-copy" data-email={site.email} aria-label="Copy email address">
-          <Copy class="h-3.5 w-3.5 cx-ci" aria-hidden="true" /><Check class="h-3.5 w-3.5 cx-ok" aria-hidden="true" /><span id="cx-copy-t">Copy address</span>
-        </button>
-      </div>
-    </div>
+    <p class="cx-kicker">How it works</p>
+    <ol class="cx-steps">
+      {steps.map((st, i) => (
+        <li>
+          <span class="cx-num">0{i + 1}</span>
+          <div><p class="cx-step-t">{st.t}</p><p class="cx-step-d">{st.d}</p></div>
+        </li>
+      ))}
+    </ol>
 
     <dl class="cx-facts">
       <div><dt>Based in</dt><dd>{site.location}</dd></div>
-      <div><dt>Reply time</dt><dd>Within 2 working days</dd></div>
-      <div><dt>Time now</dt><dd id="cx-time" aria-live="off">--:--</dd></div>
     </dl>
-
-    <div class="cx-links">
-      <SocialLinks />
-      {site.cvUrl && (
-        <a href={site.cvUrl} class="btn btn-ghost" download="Nuhansa Rathnayake_CV.pdf"><Download class="h-4 w-4" aria-hidden="true" />Download CV</a>
-      )}
-    </div>
   </div>
 
   <!-- The letter -->
@@ -87,23 +82,6 @@ const topics = ['Job opportunity', 'Project inquiry', 'Collaboration', 'Just say
     if (bar) bar.style.transform = `scaleX(${done / 3})`;
   };
   fields.forEach((f) => f?.addEventListener('input', progress));
-
-  // live Sri Lanka time
-  const clock = document.getElementById('cx-time');
-  if (clock) {
-    const tf = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Colombo', hour: 'numeric', minute: '2-digit', hour12: true });
-    const tick = () => { clock.textContent = tf.format(new Date()); };
-    tick(); setInterval(tick, 20000);
-  }
-
-  // copy email
-  const copyBtn = document.getElementById('cx-copy');
-  const copyTxt = document.getElementById('cx-copy-t');
-  copyBtn?.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(copyBtn.dataset.email ?? ''); } catch { return; }
-    copyBtn.classList.add('is-ok'); if (copyTxt) copyTxt.textContent = 'Copied';
-    setTimeout(() => { copyBtn.classList.remove('is-ok'); if (copyTxt) copyTxt.textContent = 'Copy address'; }, 1800);
-  });
 
   // message counter
   const area = document.getElementById('message') as HTMLTextAreaElement | null;
