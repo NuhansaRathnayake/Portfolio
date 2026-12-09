@@ -3,142 +3,177 @@ import { Send } from '@lucide/astro';
 import { site } from '../config/site';
 
 const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
-const steps = [
-  { t: 'Send a note', d: 'Pick a topic and tell me a little about the role, project or idea.' },
-  { t: 'I reply', d: 'You hear back from me within two working days.' },
-  { t: 'We take it from there', d: 'A quick conversation to see how we can work together.' },
-];
 const topics = ['Job opportunity', 'Project inquiry', 'Collaboration', 'Just saying hi'];
 ---
 
-<div class="cx">
-  <!-- How it works -->
-  <div class="cx-side" data-reveal>
-    <p class="cx-kicker">How it works</p>
-    <ol class="cx-steps">
-      {steps.map((st, i) => (
-        <li>
-          <span class="cx-num">0{i + 1}</span>
-          <div><p class="cx-step-t">{st.t}</p><p class="cx-step-d">{st.d}</p></div>
-        </li>
-      ))}
-    </ol>
-
-    <dl class="cx-facts">
-      <div><dt>Based in</dt><dd>{site.location}</dd></div>
-    </dl>
+<div class="cv" id="cv" data-key={accessKey} data-email={site.email} data-topics={JSON.stringify(topics)} data-reveal>
+  <div class="cv-head">
+    <span class="cv-av" aria-hidden="true">NR</span>
+    <div>
+      <p class="cv-title">Say hello</p>
+      <p class="cv-sub">Usually replies within 2 working days</p>
+    </div>
+    <div class="cv-prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   </div>
 
-  <!-- The letter -->
-  <form id="contact-form" class="cx-form" novalidate data-key={accessKey} data-email={site.email} data-reveal style="--d:120ms">
-    <div class="cx-progress" aria-hidden="true"><i id="cx-bar"></i></div>
-    <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <div class="cv-log" id="cv-log" role="log" aria-live="polite" aria-label="Conversation"></div>
+  <div class="cv-quick" id="cv-quick"></div>
 
-    <div class="cx-sentence">
-      <p class="cx-hello">Hello Nuhansa,</p>
-      <p class="cx-line">
-        <span>my name is</span>
-        <label class="sr-only" for="name">Your name</label>
-        <input class="cx-inline" id="name" name="name" type="text" autocomplete="name" required placeholder="your name" />
-      </p>
-      <p class="cx-line">
-        <span>you can reach me at</span>
-        <label class="sr-only" for="email">Your email</label>
-        <input class="cx-inline" id="email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" />
-      </p>
-      <p class="cx-line cx-line-topic">
-        <span>and I would like to talk about</span>
-      </p>
-      <fieldset class="cx-topics">
-        <legend class="sr-only">Topic</legend>
-        {topics.map((t, i) => (
-          <label class="cx-chip"><input type="radio" name="topic" value={t} checked={i === 0} /><span>{t}</span></label>
-        ))}
-      </fieldset>
-    </div>
-
-    <div>
-      <label class="sr-only" for="message">Message</label>
-      <textarea class="cx-msg" id="message" name="message" rows="5" required maxlength="1000" placeholder="Tell me about the role, the team or the idea…"></textarea>
-    </div>
-    <p class="cx-meta" aria-hidden="true"><span id="cx-count">0</span>&nbsp;/ 1000</p>
-
-    <div class="cx-actions">
-      <button type="submit" class="cx-send"><span>Send message</span><i><Send class="h-4 w-4" aria-hidden="true" /></i></button>
-      <p id="form-status" role="status" aria-live="polite" class="cx-status"></p>
-    </div>
+  <form class="cv-composer" id="cv-form" novalidate data-off="true">
+    <label class="sr-only" for="cv-input">Your answer</label>
+    <textarea class="cv-input" id="cv-input" rows="1" placeholder="Type your answer…" autocomplete="off"></textarea>
+    <button type="submit" class="cv-send" aria-label="Send"><Send class="h-4 w-4" aria-hidden="true" /></button>
   </form>
+  <div class="cv-foot"><span>Press Enter to send</span><span id="cv-count" aria-hidden="true"></span></div>
 </div>
 
+<noscript><p class="lede">Enable JavaScript to use the form, or email me at <a href={`mailto:${site.email}`}>{site.email}</a>.</p></noscript>
+
 <script>
-  const form = document.getElementById('contact-form') as HTMLFormElement | null;
-  const status = document.getElementById('form-status');
-  const bar = document.getElementById('cx-bar');
+  const root = document.getElementById('cv') as HTMLElement | null;
+  if (root) {
+    const log = document.getElementById('cv-log')!;
+    const quick = document.getElementById('cv-quick')!;
+    const form = document.getElementById('cv-form') as HTMLFormElement;
+    const input = document.getElementById('cv-input') as HTMLTextAreaElement;
+    const count = document.getElementById('cv-count')!;
+    const bars = Array.from(root.querySelectorAll('.cv-prog i'));
+    const topics: string[] = JSON.parse(root.dataset.topics ?? '[]');
+    const key = root.dataset.key ?? '';
+    const mail = root.dataset.email ?? '';
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
 
-  // progress line: name, email, message
-  const fields = ['name', 'email', 'message'].map((id) => document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null);
-  const progress = () => {
-    const done = fields.filter((f) => f && (f.id === 'email' ? /\S+@\S+\.\S+/.test(f.value) : f.value.trim().length > 1)).length;
-    if (bar) bar.style.transform = `scaleX(${done / 3})`;
-  };
-  fields.forEach((f) => f?.addEventListener('input', progress));
+    type Data = { name: string; topic: string; email: string; message: string };
+    let data: Data = { name: '', topic: '', email: '', message: '' };
+    let step = 0;
+    let busy = false;
+    let started = false;
 
-  // message counter
-  const area = document.getElementById('message') as HTMLTextAreaElement | null;
-  const count = document.getElementById('cx-count');
-  area?.addEventListener('input', () => { if (count) count.textContent = String(area.value.length); });
-
-  // submit
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!status) return;
-    status.className = 'cx-status';
-
-    const data = new FormData(form);
-    if (data.get('botcheck')) return;
-    const name = String(data.get('name') ?? '').trim();
-    const email = String(data.get('email') ?? '').trim();
-    const message = String(data.get('message') ?? '').trim();
-    const topic = String(data.get('topic') ?? '').trim();
-
-    if (!name || !email || !message) {
-      status.textContent = 'Fill in your name, email and message, then send again.';
-      status.classList.add('is-warn');
-      return;
-    }
-
-    const subject = `Portfolio message from ${name}${topic ? ` (${topic})` : ''}`;
-    const key = form.dataset.key;
-    if (!key) {
-      const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
-      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${body}`;
-      status.textContent = 'Opening your email app to send the message.';
-      return;
-    }
-
-    const button = form.querySelector('button[type=submit]') as HTMLButtonElement;
-    button.disabled = true;
-    form.classList.add('is-sending');
-    status.textContent = 'Sending…';
-    try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ access_key: key, name, email, message, topic, subject }),
+    const scroll = () => { log.scrollTop = log.scrollHeight; };
+    const progress = (n: number) => bars.forEach((b, i) => b.classList.toggle('on', i < n));
+    const lock = (off: boolean, ph = '') => {
+      form.dataset.off = String(off); input.disabled = off;
+      if (off) { input.placeholder = ph || 'One moment…'; input.value = ''; input.rows = 1; input.style.height = 'auto'; count.textContent = ''; }
+    };
+    const bubble = (cls: string, content: string | Node) => {
+      const el = document.createElement('div');
+      el.className = `cv-msg ${cls}`;
+      if (typeof content === 'string') el.textContent = content; else el.appendChild(content);
+      log.appendChild(el); scroll(); return el;
+    };
+    const bot = async (text: string | Node, ms = 650) => {
+      const t = document.createElement('div');
+      t.className = 'cv-msg cv-bot cv-typing'; t.innerHTML = '<i></i><i></i><i></i>';
+      log.appendChild(t); scroll();
+      await wait(ms);
+      t.remove();
+      return bubble('cv-bot', text);
+    };
+    const me = (text: string) => bubble('cv-me', text);
+    const chips = (items: { label: string; main?: boolean; fn: () => void }[]) => {
+      quick.innerHTML = '';
+      items.forEach((it) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'cv-q' + (it.main ? ' cv-q-main' : ''); b.textContent = it.label;
+        b.onclick = () => { quick.innerHTML = ''; it.fn(); };
+        quick.appendChild(b);
       });
-      const json = await res.json();
-      if (!json.success) throw new Error(json.message);
-      form.reset();
-      if (count) count.textContent = '0';
-      progress();
-      status.textContent = 'Message sent. I will reply within two working days.';
-      status.classList.add('is-ok');
-    } catch {
-      status.textContent = `The message did not send. Try again, or email ${form.dataset.email} directly.`;
-      status.classList.add('is-warn');
-    } finally {
-      button.disabled = false;
-      form.classList.remove('is-sending');
-    }
-  });
+    };
+    const setInput = (ph: string, type: string, max = 200) => {
+      input.placeholder = ph; input.value = ''; input.maxLength = max;
+      input.inputMode = type === 'email' ? 'email' : 'text';
+      input.rows = type === 'area' ? 3 : 1;
+      count.textContent = type === 'area' ? `0 / ${max}` : '';
+      lock(false); input.style.height = 'auto';
+    };
+
+    const ask = async (i: number) => {
+      step = i; progress(i);
+      if (i === 0) { await bot('Hi there, thanks for stopping by.'); await bot('What should I call you?', 500); setInput('Your name', 'text', 80); }
+      if (i === 1) { lock(true, 'Choose a topic above'); await bot(`Nice to meet you, ${data.name}. What brings you here?`); chips(topics.map((t) => ({ label: t, fn: () => { data.topic = t; me(t); ask(2); } }))); }
+      if (i === 2) { await bot('Great. Where can I reach you?', 550); setInput('you@company.com', 'email', 120); }
+      if (i === 3) { await bot('Last one. Tell me a little about it.', 550); setInput('The role, the team or the idea…', 'area', 1000); }
+      if (i === 4) review();
+      if (i < 4 && i !== 1) input.focus({ preventScroll: true });
+    };
+
+    const review = async () => {
+      lock(true, 'Check your message above'); progress(4);
+      await bot('Thanks. Here is what I will send:', 600);
+      const dl = document.createElement('dl'); dl.className = 'cv-sum';
+      ([['Topic', data.topic], ['Name', data.name], ['Email', data.email], ['Message', data.message]] as const).forEach(([k, v]) => {
+        const d = document.createElement('div'); const dt = document.createElement('dt'); const dd = document.createElement('dd');
+        dt.textContent = k; dd.textContent = v; d.append(dt, dd); dl.appendChild(d);
+      });
+      bubble('cv-bot', dl);
+      chips([{ label: 'Send it', main: true, fn: send }, { label: 'Start over', fn: reset }]);
+    };
+
+    const reset = async () => {
+      log.innerHTML = ''; quick.innerHTML = ''; data = { name: '', topic: '', email: '', message: '' }; busy = false; ask(0);
+    };
+
+    const send = async () => {
+      const subject = `Portfolio message from ${data.name} (${data.topic})`;
+      if (!key) {
+        const body = encodeURIComponent(`${data.message}\n\n${data.name}\n${data.email}`);
+        await bot('Opening your email app so you can send it from there.', 500);
+        window.location.href = `mailto:${mail}?subject=${encodeURIComponent(subject)}&body=${body}`;
+        chips([{ label: 'Start over', fn: reset }]);
+        return;
+      }
+      const t = document.createElement('div'); t.className = 'cv-msg cv-bot cv-typing'; t.innerHTML = '<i></i><i></i><i></i>'; log.appendChild(t); scroll();
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ access_key: key, ...data, subject }),
+        });
+        const json = await res.json();
+        t.remove();
+        if (!json.success) throw new Error(json.message);
+        await bot('Message sent. I will reply within two working days.', 300);
+        chips([{ label: 'Send another', fn: reset }]);
+      } catch {
+        t.remove();
+        await bot(`That did not go through. Try again, or email ${mail} directly.`, 300);
+        chips([{ label: 'Try again', main: true, fn: send }, { label: 'Start over', fn: reset }]);
+      }
+    };
+
+    const submit = async () => {
+      if (busy || form.dataset.off === 'true') return;
+      const v = input.value.trim();
+      if (!v) return;
+      busy = true; lock(true);
+      me(v);
+      if (step === 0) {
+        if (v.length < 2) { await bot('Could you share your name?', 400); lock(false); busy = false; return; }
+        data.name = v;
+      } else if (step === 2) {
+        if (!/^\S+@\S+\.\S+$/.test(v)) { await bot('That email does not look right. Could you check it?', 400); lock(false); busy = false; input.focus({ preventScroll: true }); return; }
+        data.email = v;
+      } else if (step === 3) {
+        if (v.length < 5) { await bot('A few more words would help me understand.', 400); lock(false); busy = false; return; }
+        data.message = v;
+      }
+      input.value = ''; input.style.height = 'auto';
+      await ask(step + 1);
+      busy = false;
+    };
+
+    form.addEventListener('submit', (e) => { e.preventDefault(); submit(); });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !(e.shiftKey && step === 3)) { e.preventDefault(); submit(); }
+    });
+    input.addEventListener('input', () => {
+      input.style.height = 'auto'; input.style.height = `${Math.min(input.scrollHeight, 144)}px`;
+      if (step === 3) count.textContent = `${input.value.length} / 1000`;
+    });
+
+    const start = () => { if (started) return; started = true; ask(0); };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { start(); o.disconnect(); } }, { threshold: 0.35 }).observe(root);
+    } else start();
+  }
 </script>
