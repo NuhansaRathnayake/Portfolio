@@ -1,94 +1,106 @@
 ---
-import { User, Mail, MessageSquare, Send, CircleCheck } from '@lucide/astro';
+import { Send, CircleCheck, Plane } from '@lucide/astro';
 import { site } from '../config/site';
 
 const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
 const topics = ['Job opportunity', 'Project inquiry', 'Collaboration', 'Just saying hi'];
-const steps = [
-  { t: 'Send a note', d: 'Choose a topic and tell me about the role, project or idea.' },
-  { t: 'I reply', d: 'You will hear back from me within two working days.' },
-  { t: 'We take it from there', d: 'A quick conversation to see how we can work together.' },
-];
 ---
 
-<div class="ctc" data-reveal>
-  <aside class="ctc-aside">
-    <span class="ctc-rings" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="ctc-hello" aria-hidden="true">Hello</span>
-    <p class="ctc-tag"><i aria-hidden="true"></i>Replies within 2 working days</p>
-    <div>
-      <h3 class="ctc-title">Let's start a conversation</h3>
-      <p class="ctc-lead">Whether it is a role, a project or just a hello, a short note is all it takes.</p>
-    </div>
-    <ol class="ctc-steps">
-      {steps.map((st, i) => (
-        <li><span class="ctc-n">{i + 1}</span><div><p class="ctc-st">{st.t}</p><p class="ctc-sd">{st.d}</p></div></li>
-      ))}
-    </ol>
-  </aside>
+<div class="pc" id="pc" data-reveal>
+  <div class="pc-edge">
+    <form id="contact-form" class="pc-card" novalidate data-key={accessKey} data-email={site.email}>
+      <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-  <form id="contact-form" class="ctc-form" novalidate data-key={accessKey} data-email={site.email}>
-    <div class="ctc-fh">
-      <h3 class="ctc-ft">Send me a message</h3>
-      <p class="ctc-fs">All fields are required</p>
-    </div>
-
-    <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
-    <fieldset class="ctc-topics-wrap">
-      <legend class="ctc-label">What is it about?</legend>
-      <div class="ctc-topics">
-        {topics.map((t, i) => (
-          <label class="ctc-chip"><input type="radio" name="topic" value={t} checked={i === 0} /><span>{t}</span></label>
-        ))}
+      <!-- message side -->
+      <div class="pc-left">
+        <p class="pc-greet">Dear Nuhansa,</p>
+        <label class="sr-only" for="message">Your message</label>
+        <textarea class="pc-msg" id="message" name="message" required maxlength="1000" placeholder="Write your note here, about a role, a project or an idea…"></textarea>
+        <p class="pc-sign">Warm regards,</p>
+        <label class="sr-only" for="name">Your name</label>
+        <input class="pc-in pc-name" id="name" name="name" type="text" autocomplete="name" required placeholder="your name" />
       </div>
-    </fieldset>
 
-    <div class="ctc-row">
-      <div>
-        <label class="ctc-label" for="name">Your name</label>
-        <div class="ctc-box"><User class="h-4 w-4" aria-hidden="true" /><input id="name" name="name" type="text" autocomplete="name" required placeholder="Jane Perera" /></div>
+      <!-- address side -->
+      <div class="pc-right">
+        <svg class="pc-mark" viewBox="0 0 130 70" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="92" cy="35" r="28" /><circle cx="92" cy="35" r="23" stroke-width="1" />
+          <text id="pc-d1" x="92" y="35" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor" stroke="none" font-family="ui-monospace, monospace">-- ---</text>
+          <text id="pc-d2" x="92" y="46" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor" stroke="none" font-family="ui-monospace, monospace">----</text>
+          <path d="M0 22 q8 -6 16 0 t16 0 t16 0 t16 0" /><path d="M0 35 q8 -6 16 0 t16 0 t16 0 t16 0" /><path d="M0 48 q8 -6 16 0 t16 0 t16 0 t16 0" />
+        </svg>
+        <svg class="pc-stamp" viewBox="0 0 84 100" aria-hidden="true">
+          <defs><linearGradient id="pc-sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf" /><stop offset="1" stop-color="#0f766e" /></linearGradient></defs>
+          <rect width="84" height="100" fill="#f6f3ec" />
+          <rect x="7" y="7" width="70" height="86" fill="url(#pc-sg)" />
+          <path d="M42 24 l22 30 h-14 l-8 16 l-8 -16 h-14 Z" fill="#f6f3ec" opacity=".95" transform="rotate(35 42 48) translate(0 -2)" />
+          <text x="42" y="84" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="2" fill="#f6f3ec" font-family="ui-monospace, monospace">AIR MAIL</text>
+          <rect x="3" y="3" width="78" height="94" fill="none" stroke="#f6f3ec" stroke-width="7" stroke-dasharray="0 9" stroke-linecap="round" />
+        </svg>
+
+        <fieldset class="pc-topics">
+          <legend class="pc-lbl">Topic</legend>
+          <div class="pc-tags">
+            {topics.map((t, i) => (
+              <label class="pc-tag"><input type="radio" name="topic" value={t} checked={i === 0} /><span>{t}</span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="pc-addr">
+          <p class="pc-lbl">To</p>
+          <p class="pc-to">Nuhansa Rathnayake</p>
+          <p class="pc-to">Sri Lanka</p>
+        </div>
+
+        <div class="pc-reply">
+          <label class="pc-lbl" for="email">Reply to</label>
+          <input class="pc-in" id="email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" />
+        </div>
+
+        <div class="pc-foot">
+          <button type="submit" class="pc-send"><span>Send it</span><Send class="h-4 w-4" aria-hidden="true" /></button>
+          <p class="pc-count" aria-hidden="true"><span id="pc-count">0</span> / 1000</p>
+        </div>
+        <p id="form-status" role="status" aria-live="polite" class="pc-status"></p>
       </div>
-      <div>
-        <label class="ctc-label" for="email">Your email</label>
-        <div class="ctc-box"><Mail class="h-4 w-4" aria-hidden="true" /><input id="email" name="email" type="email" autocomplete="email" required placeholder="jane@company.com" /></div>
-      </div>
-    </div>
 
-    <div>
-      <label class="ctc-label" for="message">Message</label>
-      <div class="ctc-box"><MessageSquare class="h-4 w-4" aria-hidden="true" /><textarea id="message" name="message" rows="6" required maxlength="1000" placeholder="Tell me about the role, the team or the idea…"></textarea></div>
-    </div>
+      <div class="pc-sentmark" aria-hidden="true"><span>SENT</span></div>
+    </form>
+  </div>
 
-    <div class="ctc-foot">
-      <button type="submit" class="ctc-send"><span>Send message</span><i><Send class="h-4 w-4" aria-hidden="true" /></i></button>
-      <p class="ctc-count" aria-hidden="true"><span id="ctc-count">0</span> / 1000</p>
-    </div>
-    <p id="form-status" role="status" aria-live="polite" class="ctc-status"></p>
-
-    <div class="ctc-done" role="status">
-      <CircleCheck class="h-12 w-12" aria-hidden="true" />
-      <h3 class="ctc-ft">Message sent</h3>
-      <p class="ctc-fs">Thank you. I will reply within two working days.</p>
-      <button type="button" class="btn btn-ghost" id="ctc-again">Send another</button>
-    </div>
-  </form>
+  <div class="pc-thanks" role="status">
+    <CircleCheck class="h-12 w-12" aria-hidden="true" />
+    <h3>Delivered</h3>
+    <p>Your note is on its way. I will reply within two working days.</p>
+    <button type="button" class="btn btn-ghost" id="pc-again"><Plane class="h-4 w-4" aria-hidden="true" />Write another</button>
+  </div>
 </div>
 
 <script>
+  const wrap = document.getElementById('pc');
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const status = document.getElementById('form-status');
   const area = document.getElementById('message') as HTMLTextAreaElement | null;
-  const count = document.getElementById('ctc-count');
+  const count = document.getElementById('pc-count');
+
+  // postmark shows today's date in Sri Lanka
+  const d1 = document.getElementById('pc-d1');
+  const d2 = document.getElementById('pc-d2');
+  if (d1 && d2) {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Colombo', day: '2-digit', month: 'short', year: 'numeric' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+    d1.textContent = `${parts.day} ${parts.month}`.toUpperCase();
+    d2.textContent = parts.year;
+  }
+
   area?.addEventListener('input', () => { if (count) count.textContent = String(area.value.length); });
-  form?.querySelectorAll('.ctc-box input, .ctc-box textarea').forEach((el) =>
-    el.addEventListener('input', () => el.closest('.ctc-box')?.classList.remove('is-bad')));
-  document.getElementById('ctc-again')?.addEventListener('click', () => form?.classList.remove('is-done'));
+  form?.querySelectorAll('.pc-in, .pc-msg').forEach((el) => el.addEventListener('input', () => el.classList.remove('is-bad')));
+  document.getElementById('pc-again')?.addEventListener('click', () => { wrap?.classList.remove('is-done', 'is-sent', 'is-fly'); });
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!status) return;
-    status.className = 'ctc-status';
+    status.className = 'pc-status';
 
     const data = new FormData(form);
     if (data.get('botcheck')) return;
@@ -98,13 +110,13 @@ const steps = [
     const topic = String(data.get('topic') ?? '').trim();
 
     const bad: string[] = [];
+    if (!message) bad.push('message');
     if (!name) bad.push('name');
     if (!/^\S+@\S+\.\S+$/.test(email)) bad.push('email');
-    if (!message) bad.push('message');
-    form.querySelectorAll('.ctc-box').forEach((b) => b.classList.remove('is-bad'));
+    form.querySelectorAll('.is-bad').forEach((b) => b.classList.remove('is-bad'));
     if (bad.length) {
-      bad.forEach((id) => document.getElementById(id)?.closest('.ctc-box')?.classList.add('is-bad'));
-      status.textContent = 'Please complete the highlighted fields.';
+      bad.forEach((id) => document.getElementById(id)?.classList.add('is-bad'));
+      status.textContent = 'Please complete the highlighted lines before sending.';
       status.classList.add('is-warn');
       (document.getElementById(bad[0]) as HTMLElement | null)?.focus();
       return;
@@ -121,7 +133,7 @@ const steps = [
 
     const button = form.querySelector('button[type=submit]') as HTMLButtonElement;
     button.disabled = true;
-    status.textContent = 'Sending…';
+    status.textContent = 'Posting…';
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
@@ -130,10 +142,11 @@ const steps = [
       });
       const json = await res.json();
       if (!json.success) throw new Error(json.message);
-      form.reset();
-      if (count) count.textContent = '0';
       status.textContent = '';
-      form.classList.add('is-done');
+      wrap?.classList.add('is-sent');
+      const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(() => wrap?.classList.add('is-fly'), quick ? 0 : 900);
+      setTimeout(() => { wrap?.classList.add('is-done'); form.reset(); if (count) count.textContent = '0'; }, quick ? 0 : 1900);
     } catch {
       status.textContent = `The message did not send. Try again, or email ${form.dataset.email} directly.`;
       status.classList.add('is-warn');
