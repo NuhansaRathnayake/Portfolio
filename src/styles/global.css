@@ -1240,3 +1240,22 @@ main { flex: 1; }
   .pc-tag input:checked + span { transform: none; }
   @media (prefers-reduced-motion: reduce) { .pc-edge { transition: none; } }
 }
+
+@layer components {
+  .pc { --paper: transparent; --pink: #e8fffb; --pt: #5eead4; --pline: rgb(255 255 255 / .22); }
+  .pc-edge { background: rgb(255 255 255 / .03); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-color: rgb(94 234 212 / .5); }
+  .pc-card { background: transparent; color: var(--pink); }
+  .pc-card::before { display: none; }
+  .pc-msg::placeholder, .pc-in::placeholder { color: rgb(232 255 251 / .42); }
+  .pc-lbl { color: rgb(232 255 251 / .6); }
+  .pc-to + .pc-to { color: rgb(232 255 251 / .75); }
+  .pc-count, .pc-status { color: rgb(232 255 251 / .6); }
+  .pc-status.is-warn { color: #fca5a5; } .pc-in.is-bad { border-bottom-color: #f87171; }
+  .pc-tag span { border-color: rgb(232 255 251 / .4); }
+  .pc-tag input:checked + span { background: #5eead4; border-color: #5eead4; color: #04201c; }
+  .pc-send { background: #5eead4; color: #04201c; }
+  .pc-send:hover { background: #fff; color: #04201c; box-shadow: 0 10px 26px -8px rgb(94 234 212 / .6); }
+  .pc-mark { color: rgb(232 255 251 / .6); mix-blend-mode: normal; }
+  .pc-sentmark span { border-color: #5eead4; color: #5eead4; mix-blend-mode: normal; }
+  .pc-stamp { filter: drop-shadow(0 2px 6px rgb(0 0 0 / .5)); }
+}
