@@ -1,5 +1,5 @@
 ---
-import { Download, MapPin, Mail, User, MessageSquare, Send, Clock, Copy, Check } from '@lucide/astro';
+import { ArrowUpRight, Copy, Check, Send, Download } from '@lucide/astro';
 import { site } from '../config/site';
 import SocialLinks from './SocialLinks.astro';
 
@@ -7,38 +7,26 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
 const topics = ['Job opportunity', 'Project inquiry', 'Collaboration', 'Just saying hi'];
 ---
 
-<div class="ct">
-  <!-- Mascot + quick details -->
-  <div class="ct-side" data-reveal>
-    <div class="ct-stage" id="ct-stage" data-state="idle">
-      <div class="ct-glow" aria-hidden="true"></div>
-      <video class="ct-cat" id="ct-cat" autoplay muted loop playsinline preload="auto" poster="/contact-cat-poster.webp" aria-label="Animated illustration of a hooded cat holding a letter that says Hello" width="480" height="504">
-        <source src="/contact-cat.webm" type="video/webm" />
-      </video>
+<div class="cx">
+  <!-- Direct line -->
+  <div class="cx-side" data-reveal>
+    <div>
+      <p class="cx-kicker">Write to me directly</p>
+      <a class="cx-mail" href={`mailto:${site.email}`}>{site.email}<ArrowUpRight class="h-6 w-6" aria-hidden="true" /></a>
+      <div>
+        <button type="button" class="cx-copy" id="cx-copy" data-email={site.email} aria-label="Copy email address">
+          <Copy class="h-3.5 w-3.5 cx-ci" aria-hidden="true" /><Check class="h-3.5 w-3.5 cx-ok" aria-hidden="true" /><span id="cx-copy-t">Copy address</span>
+        </button>
+      </div>
     </div>
 
-    <ul class="ct-tiles">
-      <li class="ct-tile ct-tile-wide">
-        <span class="ct-tile-ic"><Mail class="h-5 w-5" aria-hidden="true" /></span>
-        <div class="ct-tile-body">
-          <p class="ct-tile-k">Email</p>
-          <a class="ct-tile-v" href={`mailto:${site.email}`}>{site.email}</a>
-        </div>
-        <button type="button" class="ct-copy" id="ct-copy" data-email={site.email} aria-label="Copy email address">
-          <Copy class="h-4 w-4 ct-copy-i" aria-hidden="true" /><Check class="h-4 w-4 ct-copy-ok" aria-hidden="true" /><span id="ct-copy-t">Copy</span>
-        </button>
-      </li>
-      <li class="ct-tile">
-        <span class="ct-tile-ic"><MapPin class="h-5 w-5" aria-hidden="true" /></span>
-        <div class="ct-tile-body"><p class="ct-tile-k">Based in</p><p class="ct-tile-v">{site.location}</p></div>
-      </li>
-      <li class="ct-tile">
-        <span class="ct-tile-ic"><Clock class="h-5 w-5" aria-hidden="true" /></span>
-        <div class="ct-tile-body"><p class="ct-tile-k">Reply time</p><p class="ct-tile-v">Within 2 working days</p></div>
-      </li>
-    </ul>
+    <dl class="cx-facts">
+      <div><dt>Based in</dt><dd>{site.location}</dd></div>
+      <div><dt>Reply time</dt><dd>Within 2 working days</dd></div>
+      <div><dt>Time now</dt><dd id="cx-time" aria-live="off">--:--</dd></div>
+    </dl>
 
-    <div class="ct-links">
+    <div class="cx-links">
       <SocialLinks />
       {site.cvUrl && (
         <a href={site.cvUrl} class="btn btn-ghost" download="Nuhansa Rathnayake_CV.pdf"><Download class="h-4 w-4" aria-hidden="true" />Download CV</a>
@@ -46,45 +34,43 @@ const topics = ['Job opportunity', 'Project inquiry', 'Collaboration', 'Just say
     </div>
   </div>
 
-  <!-- Form -->
-  <form id="contact-form" class="ct-form" novalidate data-key={accessKey} data-email={site.email} data-reveal style="--d:120ms">
-    <div class="ct-form-head">
-      <h3 class="ct-form-title">Send me a message</h3>
-      <p class="ct-form-sub">Pick a topic, then tell me a little about it.</p>
-    </div>
-
+  <!-- The letter -->
+  <form id="contact-form" class="cx-form" novalidate data-key={accessKey} data-email={site.email} data-reveal style="--d:120ms">
+    <div class="cx-progress" aria-hidden="true"><i id="cx-bar"></i></div>
     <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-    <fieldset class="ct-topics">
-      <legend class="sr-only">Topic</legend>
-      {topics.map((t, i) => (
-        <label class="ct-chip">
-          <input type="radio" name="topic" value={t} checked={i === 0} />
-          <span>{t}</span>
-        </label>
-      ))}
-    </fieldset>
-
-    <div class="ct-row">
-      <div class="ct-field">
-        <label for="name">Your name</label>
-        <div class="ct-input"><User class="h-4 w-4" aria-hidden="true" /><input id="name" name="name" type="text" autocomplete="name" required placeholder="Jane Perera" /></div>
-      </div>
-      <div class="ct-field">
-        <label for="email">Your email</label>
-        <div class="ct-input"><Mail class="h-4 w-4" aria-hidden="true" /><input id="email" name="email" type="email" autocomplete="email" required placeholder="jane@company.com" /></div>
-      </div>
+    <div class="cx-sentence">
+      <p class="cx-hello">Hello Nuhansa,</p>
+      <p class="cx-line">
+        <span>my name is</span>
+        <label class="sr-only" for="name">Your name</label>
+        <input class="cx-inline" id="name" name="name" type="text" autocomplete="name" required placeholder="your name" />
+      </p>
+      <p class="cx-line">
+        <span>you can reach me at</span>
+        <label class="sr-only" for="email">Your email</label>
+        <input class="cx-inline" id="email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" />
+      </p>
+      <p class="cx-line cx-line-topic">
+        <span>and I would like to talk about</span>
+      </p>
+      <fieldset class="cx-topics">
+        <legend class="sr-only">Topic</legend>
+        {topics.map((t, i) => (
+          <label class="cx-chip"><input type="radio" name="topic" value={t} checked={i === 0} /><span>{t}</span></label>
+        ))}
+      </fieldset>
     </div>
 
-    <div class="ct-field">
-      <label for="message">Message</label>
-      <div class="ct-input ct-input-area"><MessageSquare class="h-4 w-4" aria-hidden="true" /><textarea id="message" name="message" rows="6" required maxlength="1000" placeholder="Tell me about the role, project or idea…"></textarea></div>
-      <p class="ct-count" aria-hidden="true"><span id="ct-count">0</span> / 1000</p>
+    <div>
+      <label class="sr-only" for="message">Message</label>
+      <textarea class="cx-msg" id="message" name="message" rows="5" required maxlength="1000" placeholder="Tell me about the role, the team or the idea…"></textarea>
     </div>
+    <p class="cx-meta" aria-hidden="true"><span id="cx-count">0</span>&nbsp;/ 1000</p>
 
-    <div class="ct-actions">
-      <button type="submit" class="ct-send"><span>Send message</span><Send class="h-4 w-4" aria-hidden="true" /></button>
-      <p id="form-status" role="status" aria-live="polite" class="ct-status"></p>
+    <div class="cx-actions">
+      <button type="submit" class="cx-send"><span>Send message</span><i><Send class="h-4 w-4" aria-hidden="true" /></i></button>
+      <p id="form-status" role="status" aria-live="polite" class="cx-status"></p>
     </div>
   </form>
 </div>
@@ -92,37 +78,43 @@ const topics = ['Job opportunity', 'Project inquiry', 'Collaboration', 'Just say
 <script>
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const status = document.getElementById('form-status');
-  const stage = document.getElementById('ct-stage');
-  const mood = (m: string, ms = 0) => {
-    if (!stage) return;
-    stage.dataset.state = m;
-    if (ms) setTimeout(() => { if (stage.dataset.state === m) stage.dataset.state = 'idle'; }, ms);
-  };
-  form?.addEventListener('focusin', (e) => {
-    const t = e.target as HTMLElement;
-    if (t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement) { if (t.type !== 'radio' && t.type !== 'checkbox') mood('typing'); }
-  });
-  form?.addEventListener('focusout', () => { if (stage?.dataset.state === 'typing') mood('idle'); });
+  const bar = document.getElementById('cx-bar');
 
-  // --- copy email ---
-  const copyBtn = document.getElementById('ct-copy');
-  const copyTxt = document.getElementById('ct-copy-t');
+  // progress line: name, email, message
+  const fields = ['name', 'email', 'message'].map((id) => document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null);
+  const progress = () => {
+    const done = fields.filter((f) => f && (f.id === 'email' ? /\S+@\S+\.\S+/.test(f.value) : f.value.trim().length > 1)).length;
+    if (bar) bar.style.transform = `scaleX(${done / 3})`;
+  };
+  fields.forEach((f) => f?.addEventListener('input', progress));
+
+  // live Sri Lanka time
+  const clock = document.getElementById('cx-time');
+  if (clock) {
+    const tf = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Colombo', hour: 'numeric', minute: '2-digit', hour12: true });
+    const tick = () => { clock.textContent = tf.format(new Date()); };
+    tick(); setInterval(tick, 20000);
+  }
+
+  // copy email
+  const copyBtn = document.getElementById('cx-copy');
+  const copyTxt = document.getElementById('cx-copy-t');
   copyBtn?.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(copyBtn.dataset.email ?? ''); } catch { return; }
     copyBtn.classList.add('is-ok'); if (copyTxt) copyTxt.textContent = 'Copied';
-    setTimeout(() => { copyBtn.classList.remove('is-ok'); if (copyTxt) copyTxt.textContent = 'Copy'; }, 1800);
+    setTimeout(() => { copyBtn.classList.remove('is-ok'); if (copyTxt) copyTxt.textContent = 'Copy address'; }, 1800);
   });
 
-  // --- message counter ---
+  // message counter
   const area = document.getElementById('message') as HTMLTextAreaElement | null;
-  const count = document.getElementById('ct-count');
+  const count = document.getElementById('cx-count');
   area?.addEventListener('input', () => { if (count) count.textContent = String(area.value.length); });
 
-  // --- submit ---
+  // submit
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!status) return;
-    status.className = 'ct-status';
+    status.className = 'cx-status';
 
     const data = new FormData(form);
     if (data.get('botcheck')) return;
@@ -140,11 +132,9 @@ const topics = ['Job opportunity', 'Project inquiry', 'Collaboration', 'Just say
     const subject = `Portfolio message from ${name}${topic ? ` (${topic})` : ''}`;
     const key = form.dataset.key;
     if (!key) {
-      // No form service configured: open the visitor's email app instead.
       const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
       window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${body}`;
       status.textContent = 'Opening your email app to send the message.';
-      mood('sent', 6000);
       return;
     }
 
@@ -162,9 +152,9 @@ const topics = ['Job opportunity', 'Project inquiry', 'Collaboration', 'Just say
       if (!json.success) throw new Error(json.message);
       form.reset();
       if (count) count.textContent = '0';
+      progress();
       status.textContent = 'Message sent. I will reply within two working days.';
       status.classList.add('is-ok');
-      mood('sent', 7000);
     } catch {
       status.textContent = `The message did not send. Try again, or email ${form.dataset.email} directly.`;
       status.classList.add('is-warn');
