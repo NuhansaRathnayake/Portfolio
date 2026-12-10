@@ -1272,7 +1272,7 @@ main { flex: 1; }
 /* ---------- Responsive refinements ---------- */
 @layer components {
   /* Events: give the single-column grid a real track so long words can wrap instead of widening the card */
-  .evts-slide .evt { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 899px) { .evts-slide .evt { grid-template-columns: minmax(0, 1fr); } }
   .evt-info, .evt-info > *, .evt-gallery { min-width: 0; }
   .evt-detail, .evt-title, .evt-meta dd { overflow-wrap: anywhere; }
   @media (max-width: 440px) {
@@ -1319,5 +1319,17 @@ main { flex: 1; }
     #top .hero-title { font-size: clamp(2.6rem, 6.2vw, 4rem); }
     #hero-art { max-width: 13.5rem; }
     .hero-meta { display: none; }
+  }
+}
+
+/* Events: wider card with the details on the left and the photos on the right */
+@layer components {
+  @media (min-width: 900px) {
+    .evts-slide .evt { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3rem; align-items: center; }
+    .evts-slide .evt-detail { max-width: none; }
+  }
+  @media (min-width: 1200px) {
+    .evts { margin-inline: calc(50% - min(44rem, 50vw - 1.5rem)); }
+    .evts-slide .evt { padding: 3rem; gap: 3.5rem; }
   }
 }
