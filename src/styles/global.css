@@ -1268,3 +1268,56 @@ main { flex: 1; }
   .pc.is-done .pc-thanks { animation: pcIn .5s ease both; }
   @media (prefers-reduced-motion: reduce) { .pc.is-sent .pc-edge { transition: none; } .pc.is-done .pc-thanks { animation: none; } }
 }
+
+/* ---------- Responsive refinements ---------- */
+@layer components {
+  /* Events: give the single-column grid a real track so long words can wrap instead of widening the card */
+  .evts-slide .evt { grid-template-columns: minmax(0, 1fr); }
+  .evt-info, .evt-info > *, .evt-gallery { min-width: 0; }
+  .evt-detail, .evt-title, .evt-meta dd { overflow-wrap: anywhere; }
+  @media (max-width: 440px) {
+    .evts-slide .evt { padding: 1.25rem; gap: 1.5rem; }
+    .evts-slide .evt-meta { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* Hero name on very small phones */
+  @media (max-width: 359px) { .hero-title { font-size: 2.55rem; } }
+
+  /* Postcard: side by side from tablet portrait up */
+  @media (min-width: 720px) {
+    .pc-card { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+    .pc-right { border-left: 2px solid var(--pline); border-top: 0; }
+    .pc-stamp { width: 5.2rem; top: 1.3rem; right: 1.3rem; }
+    .pc-mark { width: 8.2rem; top: .5rem; right: 6.6rem; }
+    .pc-topics { margin-top: 6.4rem; }
+  }
+  @media (min-width: 720px) and (max-width: 859px) { .pc-left, .pc-right { padding: 1.4rem; } .pc-stamp { width: 4.4rem; } .pc-mark { width: 7rem; right: 5.6rem; } .pc-topics { margin-top: 5.4rem; } }
+  @media (max-width: 719px) { .pc-in { padding-block: .3rem; } .pc-right { border-top: 2px solid var(--pline); } }
+
+  /* Footer */
+  @media (max-width: 640px) {
+    .ft-sep { display: none; }
+    .ft-nav a { padding-block: .45rem; }
+    .ft-btn { padding: .65rem 1rem; }
+  }
+  @media (max-width: 380px) { .ft-btn-main { font-size: .8rem; gap: .35rem; padding-inline: .8rem; } .ft-t { font-size: 2rem; } }
+}
+
+@layer components {
+  @media (max-width: 380px) { .ft-btn-main { font-size: .78rem; } .ft-btn-main svg:last-child { display: none; } }
+}
+
+@layer components {
+  @media (max-width: 1023px) { .ft-nav a { padding-block: .45rem; } }
+  @media (hover: none) and (pointer: coarse) { .ft-nav a { padding-block: .55rem; } }
+}
+
+/* Landscape phones and short tablets: keep the hero side by side instead of a tall stack */
+@layer components {
+  @media (min-width: 700px) and (max-height: 540px) {
+    #top .wrap.grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 2rem; }
+    #top .hero-title { font-size: clamp(2.6rem, 6.2vw, 4rem); }
+    #hero-art { max-width: 13.5rem; }
+    .hero-meta { display: none; }
+  }
+}
