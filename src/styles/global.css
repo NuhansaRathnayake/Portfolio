@@ -1333,3 +1333,10 @@ main { flex: 1; }
     .evts-slide .evt { padding: 3rem; gap: 3.5rem; }
   }
 }
+
+/* Footer fallback (no WebGL, or the GPU context was lost): a slowly drifting teal glow */
+@layer components {
+  .ft-fallback { background: radial-gradient(ellipse 60% 70% at 25% 85%, rgb(17 94 89 / .95), transparent 70%), radial-gradient(ellipse 55% 65% at 75% 95%, rgb(13 148 136 / .85), transparent 70%), #030505; background-size: 140% 140%, 140% 140%, 100% 100%; animation: ft-drift 16s ease-in-out infinite alternate; }
+  @keyframes ft-drift { 0% { background-position: 0% 100%, 100% 100%, 0 0; } 50% { background-position: 45% 80%, 55% 85%, 0 0; } 100% { background-position: 100% 100%, 0% 100%, 0 0; } }
+  @media (prefers-reduced-motion: reduce) { .ft-fallback { animation: none; } }
+}
