@@ -66,9 +66,13 @@ const year = new Date().getFullYear();
   const gl = cv?.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
   if (cv && gl && ft) {
     const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-    const fs = `precision mediump float;
+    const fs = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
 uniform vec2 R;uniform float T;
-float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
 return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.02+vec2(3.1,1.7);a*=.5;}return v;}
@@ -83,6 +87,7 @@ void main(){
  vec3 c=mix(base,mid,m);c=mix(c,hi,smoothstep(.72,1.,m)*.7);
  gl_FragColor=vec4(c,1.);}`;
     const mk = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); ft.classList.remove('has-gl'); });
     const pr = gl.createProgram()!;
     gl.attachShader(pr, mk(gl.VERTEX_SHADER, vs));
     gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, fs));
