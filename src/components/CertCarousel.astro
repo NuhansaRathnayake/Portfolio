@@ -15,9 +15,13 @@ const { certs } = Astro.props;
         <span class="cert-shine" aria-hidden="true"></span>
         <span class="cert-count mono" aria-hidden="true">{String(i + 1).padStart(2, '0')} / {String(certs.length).padStart(2, '0')}</span>
         <span class="cert-ring" aria-hidden="true">
-          <span class="cert-logo">
-            {c.logo ? <img src={`/skills/${c.logo}.svg`} alt="" width="40" height="40" /> : <Award class="h-8 w-8" aria-hidden="true" />}
-          </span>
+          {c.logo && /\.(png|webp|jpe?g)$/i.test(c.logo) ? (
+            <span class="cert-logo is-badge"><img src={`/skills/${c.logo}`} alt={`${c.name} badge`} width="80" height="80" loading="lazy" /></span>
+          ) : (
+            <span class="cert-logo">
+              {c.logo ? <img src={`/skills/${c.logo}.svg`} alt="" width="40" height="40" /> : <Award class="h-8 w-8" aria-hidden="true" />}
+            </span>
+          )}
         </span>
         <h4 class="cert-name">{c.name}</h4>
         <p class="cert-issuer">{c.issuer}</p>

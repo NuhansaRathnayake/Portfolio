@@ -44,7 +44,7 @@ export const certifications: { name: string; issuer: string; url?: string; logo?
   { name: 'Leveraging AI for Governance, Risk & Compliance', issuer: 'LinkedIn Learning', logo: 'issuer-linkedin', date: 'Sep 2026', url: '/certificates/leveraging-ai-grc.pdf' },
   { name: 'Project Management Foundations', issuer: 'LinkedIn Learning', logo: 'issuer-linkedin', date: 'Nov 2026', url: '/certificates/project-management-foundations.pdf' },
   { name: 'Agile Project Management', issuer: 'Alison', date: 'Dec 2026', url: 'https://alison.com/verify/b70910117b' },
-  { name: 'KICKOFF\u2122: Predictive Project Management', issuer: 'Project Management Institute (PMI)' },
+  { name: 'KICKOFF\u2122: Predictive Project Management', issuer: 'Project Management Institute (PMI)', logo: 'badge-pmi-kickoff.png' },
   { name: 'Build a Product Management Plan Framework in Trello', issuer: 'Coursera Project Network', date: 'Oct 2026', url: '/certificates/trello-product-management-plan.pdf' },
   { name: 'GRC - Complete Practitioner Course', issuer: 'Red Team Leaders', url: '' },
 ];
